@@ -1,28 +1,26 @@
 import { NavLink, useParams } from "react-router";
 import { useData } from "../../context/data.tsx";
+import NotFound from "../notfound.tsx";
 
 
 export default function Member() {
     const { member = "anousheh-ansari" } = useParams();
 
-    const { data, loading, error } = useData();
-
-    if (loading) return <p>loading...</p>;
-    if (error || !data) return <p>loading error</p>;
+    const { data } = useData();
 
     const current = data.crew.find(
       (el) => el.name.toLowerCase().split(" ").join("-") === member,
     );
 
-    if (!current) return <p>crew member ...</p>;
+    if (!current) return <NotFound />;
   return (
     <main
       className="flex flex-col items-center lg:justify-center gap-10 text-blue-300
      "
     >
-      <h3 className="text-white md:self-start md:text-xl">
+      <h1 className="text-white md:self-start md:text-xl">
         <span className="text-blue-300 mr-5">02</span> MEET YOUR CREW
-      </h3>
+      </h1>
       <div
         className="flex flex-col items-center gap-10
       md:w-[80%] md:mx-auto lg:mt-10 lg:flex-row "

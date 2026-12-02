@@ -8,6 +8,7 @@ import Layout from "./layout/Layout.tsx"
 import LayoutDestination from "./layout/LayoutDestination.tsx"
 import LayoutCrew from "./layout/LayoutCrew.tsx"
 import LayoutTechno from "./layout/LayoutTechno.tsx"
+import NotFound from "./template/notfound.tsx"
 
 function App() {
 
@@ -34,9 +35,13 @@ function App() {
             <Route path=":member" element={<Member />} />
           </Route>
           <Route path="/technology" element={<LayoutTechno />}>
-            <Route index element={<Navigate to="/technology/space-capsule" replace />} />
+            <Route
+              index
+              element={<Navigate to="/technology/space-capsule" replace />}
+            />
             <Route path=":object" element={<Object />} />
           </Route>
+          <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
     </>

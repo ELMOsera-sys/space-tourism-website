@@ -1,28 +1,27 @@
 import { NavLink, useParams } from "react-router";
 import { useData } from "../../context/data.tsx";
+import NotFound from "../notfound.tsx";
 
 export default function Object() {
     const { object = "space-capsule" } = useParams();
 
-    const { data, loading, error } = useData();
+    const { data } = useData();
 
-    if (loading) return <p>loading...</p>;
-    if (error || !data) return <p>loading error</p>;
 
     const current = data.technology.find(
       (el) => el.name.toLowerCase().split(" ").join("-") === object,
     );
 
-    if (!current) return <p>crew member ...</p>;
+    if (!current) return <NotFound />;
 
   return (
     <main
       className="flex flex-col max-sm:items-center gap-10 text-blue-300
     "
     >
-      <h3 className="text-white md:text-xl md:self-start">
+      <h1 className="text-white md:text-xl md:self-start">
         <span className="text-blue-300 mr-5">03</span> SPACE LAUNCH 101
-      </h3>
+      </h1>
       <div
         className="flex flex-col max-sm:items-center gap-10
       md:w-[80%] md:mx-auto lg:mt-10 lg:flex-row lg:w-full lg:pl-10 "

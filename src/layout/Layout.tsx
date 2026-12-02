@@ -21,7 +21,6 @@ function Layout() {
 
   return (
     <div
-      
       className="text-white p-4
    flex flex-col gap-6 
 "
@@ -46,7 +45,7 @@ function Layout() {
               to="/"
               end
               className={({ isActive }) =>
-                `pb-5 cursor-pointer border-b-5 ${isActive ? "border-white" : "border-transparent"}`
+                `pb-5 cursor-pointer border-b-5 hover:border-gray-300 ${isActive ? "border-white" : "border-transparent"}`
               }
             >
               <span className="font-bold mr-1">00</span>
@@ -55,7 +54,7 @@ function Layout() {
             <NavLink
               to="/destination"
               className={({ isActive }) =>
-                `pb-5 cursor-pointer border-b-5 ${isActive ? "border-white" : "border-transparent"}`
+                `pb-5 cursor-pointer border-b-5 hover:border-gray-300 ${isActive ? "border-white" : "border-transparent"}`
               }
             >
               <span className="font-bold mr-1">01</span>
@@ -64,7 +63,7 @@ function Layout() {
             <NavLink
               to="/crew"
               className={({ isActive }) =>
-                `pb-5 cursor-pointer border-b-5 ${isActive ? "border-white" : "border-transparent"}`
+                `pb-5 cursor-pointer border-b-5 hover:border-gray-300 ${isActive ? "border-white" : "border-transparent"}`
               }
             >
               <span className="font-bold mr-1">02</span>
@@ -73,7 +72,7 @@ function Layout() {
             <NavLink
               to="/technology"
               className={({ isActive }) =>
-                `pb-5 cursor-pointer border-b-5 ${isActive ? "border-white" : "border-transparent"}`
+                `pb-5 cursor-pointer border-b-5 hover:border-gray-300 ${isActive ? "border-white" : "border-transparent"}`
               }
             >
               <span className="font-bold mr-1">03</span>

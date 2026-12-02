@@ -1,19 +1,18 @@
 import { NavLink, useParams } from "react-router";
 import { useData } from "../../context/data.tsx";
+import NotFound from "../notfound.tsx";
 
 export default function Star() {
   const { star = "moon" } = useParams();
 
-  const { data, loading, error } = useData();
+  const { data, } = useData();
 
-  if (loading) return <p>loading...</p>;
-  if (error || !data) return <p>loading error</p>;
 
   const current = data.destinations.find(
     (el) => el.name.toLowerCase() === star,
   );
 
-  if (!current) return <p>Destination ...</p>;
+  if (!current) return <NotFound />;
 
 
 
@@ -23,12 +22,12 @@ export default function Star() {
     md:w-[80%] md:mx-auto lg:flex-row lg:gap-20"
     >
       <div className="flex flex-col items-center gap-10 lg:gap-20">
-        <h3
+        <h1
           className="text-white md:self-start md:text-xl
         animate__animated animate__flipInX"
         >
           <span className="text-blue-300 mr-5">01</span> PICK YOUR DESTINATION
-        </h3>
+        </h1>
         <img
           key={current.name}
           src={`/assets/destination/image-${star}.webp`}
